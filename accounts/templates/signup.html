@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up - ChatView{% endblock %}
+
+{% block content %}
+<style>
+body {
+    background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%) !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+.form-control {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    border-radius: 8px !important;
+    font-family: 'Inter', sans-serif !important;
+}
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+    color: white !important;
+}
+.form-control::placeholder {
+    color: #b8bcc8 !important;
+}
+</style>
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: calc(100vh - 160px);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-4">
+                <div class="card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; backdrop-filter: blur(20px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+                    <div class="card-header text-center py-4" style="background: rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                        <h2 class="mb-0 text-white" style="font-family: 'Inter', sans-serif; font-weight: 700; color: #ffffff !important;">Create Account</h2>
+                        <p class="mt-2 mb-0" style="color: #ffffff !important; font-family: 'Inter', sans-serif; font-weight: 500;">Join ChatView today</p>
+                    </div>
+                    <div class="card-body px-5 py-4">
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="mb-4">
+                                <label class="form-label" style="font-family: 'Inter', sans-serif; color: #ffffff !important; font-weight: 600;">Username</label>
+                                {{ form.username }}
+                                {% if form.username.errors %}
+                                    <div class="text-danger small mt-1">{{ form.username.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label" style="font-family: 'Inter', sans-serif; color: #ffffff !important; font-weight: 600;">Email</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                    <div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label" style="font-family: 'Inter', sans-serif; color: #ffffff !important; font-weight: 600;">Password</label>
+                                {{ form.password1 }}
+                                {% if form.password1.errors %}
+                                    <div class="text-danger small mt-1">{{ form.password1.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label" style="font-family: 'Inter', sans-serif; color: #ffffff !important; font-weight: 600;">Confirm Password</label>
+                                {{ form.password2 }}
+                                {% if form.password2.errors %}
+                                    <div class="text-danger small mt-1">{{ form.password2.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <button type="submit" class="btn w-100 py-3 mb-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 8px; color: #ffffff !important; font-family: 'Inter', sans-serif; font-weight: 700;">
+                                Create Account
+                            </button>
+                        </form>
+                        <div class="text-center">
+                            <p class="mb-2" style="color: #ffffff !important; font-family: 'Inter', sans-serif; font-weight: 500;">Already have an account?</p>
+                            <a href="{% url 'login' %}" class="btn px-4" style="border: 1px solid rgba(255, 255, 255, 0.1); color: #ffffff !important; border-radius: 8px; background: rgba(255, 255, 255, 0.05); font-family: 'Inter', sans-serif; font-weight: 600;">
+                                Sign In
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

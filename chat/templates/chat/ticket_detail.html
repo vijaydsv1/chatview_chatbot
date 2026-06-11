@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Ticket Detail: {{ ticket.title }}</h2>
+<p><strong>Description:</strong> {{ ticket.description }}</p>
+<p><strong>Status:</strong> {{ ticket.get_status_display }}</p>
+<p><strong>Created At:</strong> {{ ticket.created_at }}</p>
+<p><strong>Updated At:</strong> {{ ticket.updated_at }}</p>
+<a href="{% url 'chat:ticket_list' %}">Back to Tickets</a>
+{% endblock %}

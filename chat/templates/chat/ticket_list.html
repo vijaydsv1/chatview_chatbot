@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Your Support Tickets</h2>
+<ul>
+    {% for ticket in tickets %}
+        <li>
+            <a href="{% url 'chat:ticket_detail' ticket.id %}">{{ ticket.title }}</a> - Status: {{ ticket.status }}
+        </li>
+    {% empty %}
+        <li>No tickets found.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'chat:ticket_create' %}">Create a new ticket</a>
+{% endblock %}

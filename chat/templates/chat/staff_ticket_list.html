@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>All Support Tickets</h2>
+<ul>
+    {% for ticket in tickets %}
+        <li>
+            <a href="{% url 'chat:ticket_detail' ticket.id %}">{{ ticket.title }}</a> - User: {{ ticket.user.username }} - Status: {{ ticket.status }}
+        </li>
+    {% empty %}
+        <li>No tickets found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
